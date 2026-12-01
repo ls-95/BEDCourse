@@ -82,7 +82,69 @@ describe("M1 · POST /api/bookings", () => {
 });
 
 describe("M2 · double bookings and cancelling", () => {
-	it.todo("rejects a double booking with 409");
+	it("rejects a double booking with 409", async () => {
+		const res = await request(app).post("/api/bookings").send({
+			guestName: "Rick Astley",
+			partySize: 2,
+			date: "2026-12-24",
+			time: "19:00",
+			tableId: 2,
+		});
+
+		expect(res.status).toBe(409);
+	});
+
+	it("allows the same table at a different time", async () => {
+		const res = await request(app).post("/api/bookings").send({
+			guestName: "David Brent",
+			partySize: 2,
+			date: "2026-12-24",
+			time: "21:00",
+			tableId: 2,
+		});
+
+		expect(res.status).toBe(201);
+	});
+
+	it("allows booking a slot that was cancelled", async () => {
+		const res = await request(app).post("/api/bookings").send({
+			guestName: "Dwight Schrute",
+			partySize: 2,
+			date: "2026-12-31",
+			time: "21:00",
+			tableId: 5,
+		});
+
+		expect(res.status).toBe(201);
+	});
+
+	it("cancel Andersson booking, then book the free slot", async () => {
+		const cancelled = await request(app).post("/api/bookings/1/cancel");
+		expect(cancelled.status).toBe(200);
+		expect(cancelled.body.status).toBe("CANCELLED");
+
+		const res = await request(app).post("/api/bookings").send({
+			guestName: "Derek Trotter",
+			partySize: 2,
+			date: "2026-12-24",
+			time: "19:00",
+			tableId: 5,
+		});
+
+		expect(res.status).toBe(201);
+	});
+
+	it("rejects cancelling twice with 409", async () => {
+		await request(app).post("/api/bookings/1/cancel").expect(200);
+
+		const res = await request(app).post("/api/bookings/1/cancel");
+		expect(res.status).toBe(409);
+	});
+
+	it("returns 404 when cancelling an unknown id", async () => {
+		const res = await request(app).post("/api/bookings/99/cancel");
+		expect(res.status).toBe(404);
+	});
 });
 
 describe("M3 · PATCH /api/bookings/:id", () => {
