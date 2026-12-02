@@ -1,7 +1,7 @@
 // backend/index.js
+import cors from "cors";
 import express from "express";
 import { verifyToken } from "./middleware/auth.js";
-import cors from "cors";
 
 const app = express();
 
@@ -10,10 +10,10 @@ app.use(cors());
 
 // Protected route
 app.get("/secure-data", verifyToken, (req, res) => {
-  res.json({
-    message: "This is protected data",
-    user: req.user, // Decoded token info
-  });
+	res.json({
+		message: "This is protected data",
+		user: req.user, // Decoded token info
+	});
 });
 
 const PORT = process.env.PORT || 5001;
