@@ -1,8 +1,8 @@
 // backend/index.js
-import express from "express";
-import { authMiddleware } from "./middleware/auth.js";
-import pkg from "express-openid-connect";
 import cors from "cors";
+import express from "express";
+import pkg from "express-openid-connect";
+import { authMiddleware } from "./middleware/auth.js";
 
 const { requiresAuth } = pkg;
 const app = express();
@@ -16,7 +16,7 @@ app.use(
   }),
 );
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   return res.oidc.login({ returnTo: "http://localhost:5173/profile" });
 });
 

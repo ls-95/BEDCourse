@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
 import axios from "axios";
+import { useEffect, useState } from "react";
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -11,6 +11,7 @@ const Profile = () => {
         const response = await axios.get("http://localhost:3000/profile", {
           withCredentials: true,
         });
+        console.log(response.data);
         setUser(response.data);
       } catch (error) {
         setUser(null);
