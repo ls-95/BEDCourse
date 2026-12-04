@@ -26,6 +26,7 @@ const Profile = () => {
   return (
     <div>
       <h2>Hello {user.given_name || user.name}</h2>
+      {user.email && <p>{user.email}</p>}
       {user.picture && (
         <img
           src={user.picture}
