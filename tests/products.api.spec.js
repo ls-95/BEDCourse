@@ -25,3 +25,23 @@ test("first product contains 'name' and 'price'", async ({ request }) => {
 	expect(body.data[0]).toHaveProperty("name");
 	expect(body.data[0]).toHaveProperty("price");
 });
+
+test("/products/{id} returns the same name as in the list", async ({
+	request,
+}) => {
+	const listRes = await request.get("/products");
+	const listBody = await listRes.json();
+
+	const res = await request.get(`/products/${listBody.data[0].id}`);
+	const body = await res.json();
+
+	expect(body.name).toBe(listBody.data[0].name);
+});
+
+test("GET /products/does-not-exist return an error status", async ({
+	request,
+}) => {
+	const res = await request.get("/products/does-not-exist");
+
+	expect(res.status()).toBe(404);
+});
