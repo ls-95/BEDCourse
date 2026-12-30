@@ -44,7 +44,6 @@ const Login = () => {
 
 			// Retrieve the token
 			const token = await loggedInUser.getIdToken(true);
-			console.log("Token:", token);
 
 			// Save token to localStorage (or secure storage)
 			localStorage.setItem("token", token);
